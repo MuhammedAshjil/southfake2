@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Centered Card</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: linear-gradient(180deg, #2d5016 0%, #4a7c23 30%, #6b9b37 60%, #4a7c23 100%);
+            background-size: 100% 200%;
+            animation: skyMove 20s ease-in-out infinite;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            position: relative;
+            overflow: hidden;
+        }
+
+        body::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: 
+                radial-gradient(ellipse at 15% 20%, rgba(200, 200, 200, 0.4) 0%, transparent 40%),
+                radial-gradient(ellipse at 70% 30%, rgba(180, 180, 180, 0.35) 0%, transparent 45%),
+                radial-gradient(ellipse at 40% 60%, rgba(220, 220, 220, 0.3) 0%, transparent 40%),
+                radial-gradient(ellipse at 85% 70%, rgba(190, 190, 190, 0.38) 0%, transparent 42%),
+                radial-gradient(ellipse at 25% 85%, rgba(210, 210, 210, 0.32) 0%, transparent 38%);
+            animation: smokeFloat 25s ease-in-out infinite;
+            pointer-events: none;
+        }
+
+        body::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: 
+                radial-gradient(ellipse at 50% 40%, rgba(255, 255, 255, 0.15) 0%, transparent 50%),
+                radial-gradient(ellipse at 90% 50%, rgba(200, 200, 200, 0.2) 0%, transparent 45%),
+                radial-gradient(ellipse at 10% 70%, rgba(220, 220, 220, 0.18) 0%, transparent 48%);
+            animation: smokeFloat2 30s ease-in-out infinite reverse;
+            pointer-events: none;
+        }
+
+        .card {
+            width: 600px;
+            height: 500px;
+            background: rgba(0, 0, 0, 0.6);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: 
+                0 20px 60px rgba(0, 0, 0, 0.3),
+                0 30px 80px rgba(0, 0, 0, 0.2);
+            transform: translateZ(50px);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .card:hover {
+            transform: translateZ(70px) translateY(-5px);
+            box-shadow: 
+                0 30px 80px rgba(0, 0, 0, 0.4),
+                0 40px 100px rgba(0, 0, 0, 0.3);
+        }
+
+        .card h1 {
+            font-size: 48px;
+            margin-bottom: 20px;
+            background: linear-gradient(90deg, #ff6b6b, #ff8e53, #ffd93d, #ff6b6b);
+            background-size: 200% auto;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: gradientShift 3s ease infinite;
+        }
+
+        .card p {
+            color: #dd6565;
+            font-size: 28px;
+            line-height: 1.6;
+            text-align: center;
+            margin-top: 10px;
+        }
+
+        .card h2 {
+            color: #dfb967;
+            font-size: 32px;
+            text-align: center;
+            margin-top: 40px;
+            margin-bottom: 10px;
+            font-weight: 600;
+            text-shadow: 
+                0 0 20px rgba(77, 166, 255, 0.5),
+                0 0 30px rgba(77, 166, 255, 0.3);
+        }
+
+        .card img {
+            width: 380px;
+            height: 250px;
+            max-height: 400px;
+            object-fit: contain;
+            margin: 0 auto 20px auto;
+            display: block;
+            border-radius: 15px;
+            box-shadow: 
+                0 10px 30px rgba(255, 107, 107, 0.3),
+                0 0 20px rgba(255, 142, 83, 0.4),
+                0 0 30px rgba(255, 217, 61, 0.3),
+                0 15px 50px rgba(0, 0, 0, 0.4);
+            padding: 10px;
+            background: linear-gradient(45deg, #a8e063, #ffffff, #6dd5ed, #f0f0f0, #a8e063, #ffffff);
+            background-size: 300% 300%;
+            animation: memeGradient 4s ease infinite;
+            position: relative;
+            transform: scale(1);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .card img:hover {
+            transform: scale(1.02) rotate(0.5deg);
+            box-shadow: 
+                0 12px 40px rgba(255, 107, 107, 0.35),
+                0 0 25px rgba(255, 142, 83, 0.45),
+                0 0 35px rgba(255, 217, 61, 0.35),
+                0 18px 60px rgba(0, 0, 0, 0.45);
+        }
+
+        @keyframes gradientShift {
+            0%, 100% {
+                background-position: 0% center;
+            }
+            50% {
+                background-position: 100% center;
+            }
+        }
+
+        @keyframes cardGradient {
+            0% {
+                background-position: 0% 50%;
+            }
+            50% {
+                background-position: 100% 50%;
+            }
+            100% {
+                background-position: 0% 50%;
+            }
+        }
+
+        @keyframes memeGradient {
+            0%, 100% {
+                background-position: 0% 50%;
+            }
+            50% {
+                background-position: 100% 50%;
+            }
+        }
+
+        @keyframes skyMove {
+            0%, 100% {
+                background-position: 50% 0%;
+            }
+            50% {
+                background-position: 50% 100%;
+            }
+        }
+
+        @keyframes cloudFloat {
+            0%, 100% {
+                transform: translateX(0) translateY(0);
+            }
+            50% {
+                transform: translateX(20px) translateY(-10px);
+            }
+        }
+
+        @keyframes smokeFloat {
+            0%, 100% {
+                transform: translateX(0) translateY(0) scale(1);
+                opacity: 0.8;
+            }
+            33% {
+                transform: translateX(-30px) translateY(-20px) scale(1.1);
+                opacity: 0.6;
+            }
+            66% {
+                transform: translateX(25px) translateY(15px) scale(0.95);
+                opacity: 0.7;
+            }
+        }
+
+        @keyframes smokeFloat2 {
+            0%, 100% {
+                transform: translateX(0) translateY(0) scale(1);
+                opacity: 0.6;
+            }
+            50% {
+                transform: translateX(-20px) translateY(25px) scale(1.15);
+                opacity: 0.8;
+            }
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .card {
+                width: 90%;
+                height: auto;
+                padding: 30px 20px;
+            }
+
+            .card img {
+                width: 100%;
+                height: auto;
+                max-width: 350px;
+            }
+
+            .card h2 {
+                font-size: 24px;
+                margin-top: 30px;
+            }
+
+            .card p {
+                font-size: 20px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .card {
+                width: 95%;
+                padding: 20px 15px;
+            }
+
+            .card img {
+                max-width: 280px;
+                padding: 8px;
+            }
+
+            .card h2 {
+                font-size: 20px;
+                margin-top: 20px;
+            }
+
+            .card p {
+                font-size: 18px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="card">
+        <img src="images8/malayalam-meme.gif" alt="Malayalam Meme">
+        <h2><u>The Real Riddle :</u></h2>
+        <p> - I like Eddie Hall - </p>
+    </div>
+</body>
+</html>
